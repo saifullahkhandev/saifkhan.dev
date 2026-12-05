@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Container from "@/components/container";
+import Scales from "@/components/scales";
+import {
+  BackLink,
+  BlockRenderer,
+  CaseStudyHeader,
+  CaseStudySection,
+  Disclaimer,
+  MetaChips,
+  Notice,
+  ReadingColumn,
+} from "@/components/case-study";
+import { caseStudies, getCaseStudy } from "@/constants/case-studies";
+
+type Params = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return caseStudies.map((study) => ({ slug: study.slug }));
+}
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) return {};
+  return { title: study.metaTitle, description: study.metaDescription };
+}
+
+export default async function CaseStudyPage({ params }: Params) {
+  const { slug } = await params;
+  const study = getCaseStudy(slug);
+  if (!study) notFound();
+
+  return (
+    <div className="flex min-h-screen items-start justify-start">
+      <Container className="relative mx-auto min-h-screen w-full max-w-4xl bg-white px-4 pt-10 md:px-8 md:pt-20 md:pb-10 dark:bg-neutral-900">
+        <Scales />
+        <ReadingColumn>
+          <BackLink />
+          <CaseStudyHeader eyebrow={study.eyebrow} kicker={study.kicker} title={study.title} lede={study.lede} />
+          {study.notice && <Notice>{study.notice}</Notice>}
+          <MetaChips items={study.meta} />
+
+          {study.intro && (
+            <div className="mt-10 space-y-6">
+              {study.intro.map((block, idx) => (
+                <BlockRenderer key={idx} block={block} />
+              ))}
+            </div>
+          )}
+
+          {study.sections.map((section, idx) => (
+            <CaseStudySection key={section.title ?? section.label ?? idx} section={section} />
+          ))}
+
+          {study.disclaimer && <Disclaimer>{study.disclaimer}</Disclaimer>}
+        </ReadingColumn>
+      </Container>
+    </div>
+  );
+}
