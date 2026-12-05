@@ -1,12 +1,23 @@
 export type Project = {
   title: string;
-  image: string;
+  /** Optional: cards without a screenshot render a neutral title tile instead. */
+  image?: string;
   href: string;
   description: string;
   stack?: string[];
+  /** Marks an illustrative concept piece (fictional figures), shown with a badge on the card. */
+  sample?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    title: "MiloTrack",
+    description:
+      `A multi-tenant SaaS that turns a driver's trip into clean, audit-ready Medicaid billing.
+Built and run end to end as the sole developer.`,
+    href: "/projects/milotrack",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
+  },
 
   {
     title: "Draw By Hands",
@@ -45,7 +56,23 @@ and content creator  `,
     href: "https://medium-clone-tau.vercel.app/",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Jest", "Cloudinary"],
   },
-  
+  {
+    title: "Refio",
+    description:
+      `Sample case study: a staffing agency moves reference checks from phone calls
+to structured, async surveys and scored candidate comparisons.`,
+    href: "/projects/refio",
+    sample: true,
+  },
+  {
+    title: "Kastro",
+    description:
+      `Sample case study: an AI content engine that runs on-brand,
+multi-channel social for a SaaS with about an hour of human time a week.`,
+    href: "/projects/kastro",
+    sample: true,
+  },
+
   // {
   //   title: "Airbnb Clone",
   //   description:
