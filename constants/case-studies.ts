@@ -41,8 +41,11 @@ export type CaseStudy = {
   /** Optional pills on the card. */
   cardTags?: string[];
   liveUrl?: string;
-  /** Optional screenshot path in public/ (PNG or JPG). Without it the card shows a styled title tile. */
+  /** Optional screenshot path in public/, 1200:630. Used on the cards, the case study page and as the
+   *  Open Graph image. Without it the card shows a styled title tile. */
   cover?: string;
+  /** Alt text for the cover. */
+  coverAlt?: string;
   /** Short note shown under the header. */
   notice?: string;
   meta: MetaItem[];
@@ -64,8 +67,9 @@ export const caseStudies: CaseStudy[] = [
       "Ride logging and billing software for medical transport. Drivers log rides from their phone, coordinators review trips, and billing exports per-rider mileage. I'm the sole developer.",
     cardTags: ["Next.js", "TypeScript", "Supabase", "Postgres RLS", "Tailwind"],
     liveUrl: "https://getmilotrack.com",
-    // TODO: path in public/ to a MiloTrack screenshot (demo data only), e.g. "/case-studies/milotrack.png".
-    cover: undefined,
+    cover: "/case-studies/milotrack.jpg",
+    coverAlt:
+      "MiloTrack home page with the ride review table on desktop and the trip logger on a phone",
     lede: "A multi-tenant SaaS that turns a driver's trip into clean, audit-ready Medicaid billing. Built and run end to end as the sole developer.",
     meta: [
       { label: "Role", value: "Sole Developer" },
@@ -180,6 +184,9 @@ export const caseStudies: CaseStudy[] = [
     cardText:
       "Automated reference checks for hiring teams. I work on it as the sole developer, from email flows to candidate reports.",
     liveUrl: "https://refio.so",
+    cover: "/case-studies/refio.jpg",
+    coverAlt:
+      "Refio home page with the hero, an illustrated candidate list and the chat widget",
     meta: [
       { label: "Role", value: "Sole Developer" },
       { label: "Company", value: "Pvragon LLC" },
@@ -246,6 +253,9 @@ export const caseStudies: CaseStudy[] = [
     cardText:
       "An AI marketing agent that drafts social posts in a brand's voice and takes them through review and scheduling. Built as the sole developer.",
     liveUrl: "https://kastro-web.vercel.app",
+    cover: "/case-studies/kastro.jpg",
+    coverAlt:
+      "Kastro home page with a scheduled post preview, an engagement chart and connected social accounts",
     meta: [
       { label: "Role", value: "Sole Developer" },
       { label: "Company", value: "Pvragon LLC" },

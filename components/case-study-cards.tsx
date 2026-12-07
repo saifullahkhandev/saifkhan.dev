@@ -7,20 +7,19 @@ import { TagList } from "./case-study";
 const caseStudyHref = (study: CaseStudy) => `/case-studies/${study.slug}`;
 
 function Cover({ study, large = false }: { study: CaseStudy; large?: boolean }) {
-  const aspect = large ? "aspect-[16/9] md:aspect-[2/1]" : "aspect-[64/45]";
   return (
     <Link
       href={caseStudyHref(study)}
       aria-label={`${study.title} case study`}
       className={cn(
-        "relative block w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800",
-        aspect
+        // Same 1200:630 ratio as the cover images, for both the large and the small card.
+        "relative block aspect-[1200/630] w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800"
       )}
     >
       {study.cover ? (
         <Image
           src={study.cover}
-          alt={`${study.title} screenshot`}
+          alt={study.coverAlt ?? `${study.title} screenshot`}
           fill
           sizes={large ? "(min-width: 896px) 832px, 100vw" : "(min-width: 768px) 400px, 100vw"}
           priority={large}

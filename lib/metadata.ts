@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/constants/site";
 
+type PageImage = { url: string; width?: number; height?: number; alt?: string };
+
 /** Per-page title, description, canonical URL and matching Open Graph tags. */
 export function pageMetadata({
   title,
@@ -11,7 +13,7 @@ export function pageMetadata({
   title: string;
   description: string;
   path: string;
-  images?: string[];
+  images?: PageImage[];
 }): Metadata {
   return {
     title,
