@@ -4,22 +4,35 @@ import SectionHeading from "./section-heading";
 import MotionDiv from "./motion-div";
 
 type Role = {
-  title: string;
+  /** Omit when the entry heading already is the role. */
+  title?: string;
   duration: string;
   description: string;
 };
 
 type Work = {
-  company: string;
-  image: string;
+  /** Entry heading: a company name, or a role when there is no company. */
+  heading: string;
+  /** Optional logo. Entries without one show no image and no gap. */
+  image?: string;
   roles: Role[];
 };
 
-// The Fiverr design years live on the About timeline only.
-// TODO (yours): the Upwork and Freelancer dates here disagree with the About timeline.
+// The Fiverr and Freelancer years live on the About timeline only.
 const workedExperience: Work[] = [
   {
-    company: "Turing",
+    heading: "Pvragon LLC",
+    roles: [
+      {
+        title: "Sole Developer",
+        duration: "Jan 2026 - Present",
+        description:
+          "Build and run SaaS products end to end: MiloTrack for medical transport billing, Refio for reference checks, and Kastro for AI marketing.",
+      },
+    ],
+  },
+  {
+    heading: "Turing",
     image: "/turing.avif",
     roles: [
       {
@@ -37,26 +50,23 @@ const workedExperience: Work[] = [
     ],
   },
   {
-    company: "Upwork",
+    heading: "Upwork",
     image: "/upwork.webp",
     roles: [
       {
-        title: "Mobile & Full Stack Developer",
-        duration: "Jan 2018 - Sep 2020",
+        title: "Full-Stack Developer",
+        duration: "May 2025 - Present",
         description:
-          "Developed responsive web apps and cross-platform mobile apps for international clients. Transformed wireframes into polished products that boosted user engagement and business growth.",
+          "Freelance full-stack work for international clients. Top Rated Plus with a 100% job success score.",
       },
     ],
   },
   {
-    company: "Freelancer",
-    image: "/freelancers.png",
+    heading: "Online Coding Teacher",
     roles: [
       {
-        title: "Cross-Platform Mobile & Full Stack Developer",
-        duration: "Jan 2018 - Sep 2020",
-        description:
-          "Delivered custom web and mobile applications for startups and entrepreneurs. Focused on performance, clean UI, and seamless user experiences while providing full-cycle development support.",
+        duration: "Feb 2022 - Present",
+        description: "Teach full-stack, mobile and AI development online.",
       },
     ],
   },
@@ -68,21 +78,25 @@ function Works() {
       <SectionHeading>Experience</SectionHeading>
       {workedExperience.map((work, idx) => (
         <MotionDiv
-          key={work.company}
+          key={work.heading}
           initial={{ opacity: 0, y: 10, filter: "blur(10px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.3, delay: idx * 0.1, ease: "easeInOut" }}
         >
           <div className="pb-2 block mt-10">
             <div className="flex items-center justify-between">
-              <h3 className="font-medium text-neutral-900 dark:text-neutral-100">{work.company}</h3>
-              <img src={work.image} alt="" className="w-[100px] hidden rounded-md md:block" />
+              <h3 className="font-medium text-neutral-900 dark:text-neutral-100">{work.heading}</h3>
+              {work.image && (
+                <img src={work.image} alt="" className="w-[100px] hidden rounded-md md:block" />
+              )}
             </div>
             <div className="mt-2 space-y-4">
               {work.roles.map((role) => (
-                <div key={role.title}>
+                <div key={role.duration}>
                   <div className="flex flex-col gap-1 py-1 sm:flex-row sm:items-center sm:gap-2">
-                    <p className="text-sm text-neutral-800 dark:text-neutral-200">{role.title}</p>
+                    {role.title && (
+                      <p className="text-sm text-neutral-800 dark:text-neutral-200">{role.title}</p>
+                    )}
                     <p className="text-sm text-neutral-500 dark:text-neutral-400">{role.duration}</p>
                   </div>
                   <p className="text-sm text-neutral-500">{role.description}</p>

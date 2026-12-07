@@ -1,9 +1,6 @@
-"use client";
 import { cn } from "@/lib/utils";
 import { IconCircleCheckFilled } from "@tabler/icons-react";
-import { motion, useInView } from "motion/react";
-import { view } from "motion/react-client";
-import React, { useRef } from "react";
+import React from "react";
 import SectionHeading from "./section-heading";
 
 type Data = {
@@ -13,18 +10,26 @@ type Data = {
     description?: string | React.ReactNode;
   }[];
 };
-function Timeline() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.6 });
 
-  const data: Data[] = [
+// Newest first.
+const data: Data[] = [
+  {
+    title: "2026",
+    content: [
+      {
+        title: "Pvragon LLC (Sole Developer)",
+        description:
+          "Build and run SaaS products end to end: MiloTrack for medical transport billing, Refio for reference checks, and Kastro for AI marketing.",
+      },
+    ],
+  },
   {
     title: "2025",
     content: [
       {
-        title: "Building & Freelancing",
+        title: "Upwork (Freelance Developer)",
         description:
-          "Actively taking on freelance projects while building personal products. Expanding into AI/LLM systems and Web3 development.",
+          "Started freelancing on Upwork in May 2025 and reached Top Rated Plus.",
       },
     ],
   },
@@ -39,12 +44,12 @@ function Timeline() {
     ],
   },
   {
-    title: "2021",
+    title: "2022",
     content: [
       {
-        title: "Upwork (Freelance Developer)",
+        title: "Online Coding Teacher",
         description:
-          "Started freelancing on Upwork. Delivered 20+ projects for startups and small businesses. Focused on React, Node.js, and full-stack web development.",
+          "Started teaching full-stack and mobile development online.",
       },
     ],
   },
@@ -70,67 +75,30 @@ function Timeline() {
   },
 ];
 
+// Everything is visible by default. The `fade-up` class plays a short fade only
+// for visitors who have not asked for reduced motion (see app/globals.css).
+function Timeline() {
   return (
-    <div ref={ref} className="shadow-section-inset dark:shadow-section-inset-dark my-6 border-y border-neutral-100 px-4 py-6 dark:border-neutral-800">
-      <SectionHeading delay={0.2} className="my-4 ">
-            How I got here
-          </SectionHeading>
+    <div className="shadow-section-inset dark:shadow-section-inset-dark my-6 border-y border-neutral-100 px-4 py-6 dark:border-neutral-800">
+      <SectionHeading className="my-4">How I got here</SectionHeading>
       {data.map((year, index) => (
-        <div key={year.title} className="mb-6">
-          <motion.h2
-          initial={{ filter: "blur(10px)", opacity: 0 }}
-            animate={{
-              filter: isInView ? "none" : "blur(4px)",
-              opacity: isInView ? 1 : 0,
-            }}
-            transition={{
-              ease: "easeInOut",
-              duration: 0.3,
-              delay: 0.1 * index,
-            }}
-          className="shadow-aceternity w-fit rounded-md px-2 py-0.5 font-bold text-black"
-          >
+        <div
+          key={year.title}
+          className="fade-up mb-6"
+          style={{ animationDelay: `${0.1 * index}s` }}
+        >
+          <h2 className="shadow-aceternity w-fit rounded-md px-2 py-0.5 font-bold text-black dark:text-neutral-100">
             {year.title}
-          </motion.h2>
+          </h2>
 
           <div className="flex flex-col gap-4 mt-2">
-            {year.content.map((item, idx) => (
+            {year.content.map((item) => (
               <div key={item.title} className="pl-4">
-                <div className="flex items-start gap-2">
-                  <Step isInView={isInView} idx={idx} >
-
-                  <motion.h3
-                  initial={{  opacity: 0, y:-10 }}
-                  animate={{
-                    opacity: isInView ? 1 : 0,
-                    y: isInView ? 0 : -10,
-                  }}
-                  transition={{
-                    ease: "easeInOut",
-                    duration: 0.3,
-                    delay: 0.2 * idx,
-                  }}
-                  className="text-neutral-600 font-medium"
-                  >
-                    {item.title}
-                  </motion.h3>
+                <Step>
+                  <h3 className="text-neutral-600 font-medium dark:text-neutral-300">{item.title}</h3>
                 </Step>
-                </div>
                 {item.description && (
-                  <motion.p
-                   initial={{  opacity: 0, y:-10 }}
-                    animate={{
-                      opacity: isInView ? 1 : 0,
-                      y: isInView ? 0 : -10,
-                    }}
-                    transition={{
-                      ease: "easeInOut",
-                      duration: 0.3,
-                      delay: 0.3 * idx,
-                    }}
-                  className="pt-1 pl-6 text-sm text-neutral-400">
-                    {item.description}
-                  </motion.p>
+                  <p className="pt-1 pl-6 text-sm text-neutral-400">{item.description}</p>
                 )}
               </div>
             ))}
@@ -143,24 +111,11 @@ function Timeline() {
 
 export default Timeline;
 
-const Step = ({ isInView, className, idx, children }: { isInView: boolean, className?: string, idx: number, children: React.ReactNode }) => {
+const Step = ({ className, children }: { className?: string; children: React.ReactNode }) => {
   return (
-    <motion.div
-     initial={{  opacity: 0, y:-10 }}
-      animate={{
-        opacity: isInView ? 1 : 0,
-        y: isInView ? 0 : -10,
-      }}
-      transition={{
-        ease: "easeInOut",
-        duration: 0.3,
-        delay: 0.2 * idx,
-      }}
-      className={cn("flex items-start gap-2", className)}
-    >
-      <IconCircleCheckFilled className="mt-1 h-4 w-4 text-neutral-500"/>
+    <div className={cn("flex items-start gap-2", className)}>
+      <IconCircleCheckFilled className="mt-1 h-4 w-4 text-neutral-500" />
       {children}
-    </motion.div>
+    </div>
   );
 };
-
