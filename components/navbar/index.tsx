@@ -19,7 +19,7 @@ function Navbar() {
     { title: "Case Studies", href: "/case-studies" },
     { title: "Projects", href: "/projects" },
     { title: "Contact", href: "/contact" },
-    { title: "Writing", href: "/blog" },
+    { title: "Videos", href: "/videos" },
   ];
 
   const [hovered, setHovered] = useState<number | null>(null);

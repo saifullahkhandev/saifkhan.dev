@@ -20,11 +20,17 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     // The case studies moved from /projects/<slug> to /case-studies/<slug>.
-    return ["milotrack", "refio", "kastro"].map((slug) => ({
+    const caseStudies = ["milotrack", "refio", "kastro"].map((slug) => ({
       source: `/projects/${slug}`,
       destination: `/case-studies/${slug}`,
       permanent: true,
     }));
+    // The blog became a list of videos; single posts no longer have their own page.
+    const blog = [
+      { source: "/blog", destination: "/videos", permanent: true },
+      { source: "/blog/:slug", destination: "/videos", permanent: true },
+    ];
+    return [...caseStudies, ...blog];
   },
 };
 

@@ -29,7 +29,7 @@ A modern, blazing-fast portfolio and personal blog for **Saifullah Khan**, a fre
 freelancer-portfolio-main/
 ├── app/                  # App Router routes
 │   ├── about/            # About page
-│   ├── blog/             # Blog index + dynamic [slug] route
+│   ├── videos/           # Tech videos list (from data/*.mdx)
 │   ├── contact/          # Contact page with email and profile links
 │   ├── projects/         # Full projects listing
 │   ├── layout.tsx        # Root layout (theme, navbar, footer, toaster)
@@ -38,7 +38,7 @@ freelancer-portfolio-main/
 │   ├── navbar/           # Header + footer
 │   ├── ui/               # Reusable UI primitives
 │   ├── projects.tsx      # Featured projects grid
-│   ├── landing-blogs.tsx # Latest posts on the home page
+│   ├── landing-videos.tsx # Tech videos on the home page
 │   ├── timeline.tsx      # Career / works timeline
 │   └── ...
 ├── constants/            # Static data (projects, languages, tech icons)
@@ -87,23 +87,20 @@ npm run lint
 
 ---
 
-## ✍️ Writing a blog post
+## 🎬 Adding a video
 
-Blog posts live in [`data/`](./data) as `.mdx` files. Drop a new file like `my-new-post.mdx` and it becomes available at `/blog/my-new-post`.
+Videos live in [`data/`](./data) as `.mdx` files with frontmatter only. Each one is listed on `/videos` and on the home page, newest first, and links out to the video.
 
 ```mdx
 ---
-title: "Why companies spend 30k on search"
-description: "A deep dive into modern search infrastructure."
-date: "2025-09-12"
+title: "Why Companies Spend up to $30K on a Simple Search Bar"
+date: "2025-11-14"
+description: "One or two sentences about the video."
+link: "https://www.youtube.com/shorts/..."
 ---
-
-# Why search is hard
-
-Your content here — full Markdown plus React components.
 ```
 
-The MDX pipeline is wired up in `next.config.ts`, `mdx-components.tsx`, and `utils/mdx.ts`, so frontmatter, custom components, and styling all flow through automatically.
+The frontmatter is read in `utils/mdx.ts`.
 
 ---
 

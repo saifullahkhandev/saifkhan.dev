@@ -1,6 +1,6 @@
 import Container from "@/components/container";
 import Projects from "@/components/projects";
-import LandingBlogs from "@/components/landing-blogs";
+import LandingVideos from "@/components/landing-videos";
 import Heading from "@/components/heading";
 import SubHeading from "@/components/subheading";
 import SectionHeading from "@/components/section-heading";
@@ -76,8 +76,8 @@ export default function Home() {
         {/* 5. Side projects */}
         <Projects projects={projects} />
 
-        {/* 6. Writing and videos */}
-        <LandingBlogs />
+        {/* 6. Tech videos */}
+        <LandingVideos />
 
         {/* 7. Contact */}
         <ContactBlock className="mx-4 my-10" />
