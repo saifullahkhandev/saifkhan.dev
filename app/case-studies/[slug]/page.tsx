@@ -12,7 +12,9 @@ import {
   Notice,
   ReadingColumn,
 } from "@/components/case-study";
+import ContactBlock from "@/components/contact-block";
 import { caseStudies, getCaseStudy } from "@/constants/case-studies";
+import { pageMetadata } from "@/lib/metadata";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -26,7 +28,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return { title: study.metaTitle, description: study.metaDescription };
+  return pageMetadata({
+    title: study.metaTitle,
+    description: study.metaDescription,
+    path: `/case-studies/${study.slug}`,
+    // A real screenshot wins; otherwise the styled cover tile is drawn by ./og/route.tsx.
+    images: [study.cover ?? `/case-studies/${study.slug}/og`],
+  });
 }
 
 export default async function CaseStudyPage({ params }: Params) {
@@ -39,7 +47,7 @@ export default async function CaseStudyPage({ params }: Params) {
       <Container className="relative mx-auto min-h-screen w-full max-w-4xl bg-white px-4 pt-10 md:px-8 md:pt-20 md:pb-10 dark:bg-neutral-900">
         <Scales />
         <ReadingColumn>
-          <BackLink />
+          <BackLink href="/case-studies">All case studies</BackLink>
           <CaseStudyHeader eyebrow={study.eyebrow} kicker={study.kicker} title={study.title} lede={study.lede} />
           {study.notice && <Notice>{study.notice}</Notice>}
           <MetaChips items={study.meta} />
@@ -57,6 +65,8 @@ export default async function CaseStudyPage({ params }: Params) {
           ))}
 
           {study.disclaimer && <Disclaimer>{study.disclaimer}</Disclaimer>}
+
+          <ContactBlock className="mt-16" />
         </ReadingColumn>
       </Container>
     </div>

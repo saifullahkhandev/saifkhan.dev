@@ -6,12 +6,23 @@ import path from "path";
 import { redirect } from "next/navigation";
 import { getSingleBlog } from "@/utils/mdx";
 import Scales from "@/components/scales";
+import { pageMetadata } from "@/lib/metadata";
 
 
-export const metadata: Metadata = {
-    title: "All blogs - Saifullah Khan",
-    description: "All my general wisdom and blogs",
-};
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+    const { slug } = await params;
+    const blog = await getSingleBlog(slug);
+    if (!blog) return {};
+    return pageMetadata({
+        title: blog.frontmatter.title,
+        description: blog.frontmatter.description,
+        path: `/blog/${slug}`,
+    });
+}
 
 export default async function SingleBlogPage({
     params,

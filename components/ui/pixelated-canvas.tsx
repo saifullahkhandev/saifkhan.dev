@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { preload } from "react-dom";
 
 type PixelatedCanvasProps = {
   src: string;
@@ -27,6 +28,8 @@ type PixelatedCanvasProps = {
   jitterSpeed?: number;
   fadeOnLeave?: boolean;
   fadeSpeed?: number;
+  /** Starts downloading the image with high priority, before the effect runs. */
+  priority?: boolean;
 };
 
 export const PixelatedCanvas: React.FC<PixelatedCanvasProps> = ({
@@ -55,7 +58,10 @@ export const PixelatedCanvas: React.FC<PixelatedCanvasProps> = ({
   jitterSpeed = 4,
   fadeOnLeave = true,
   fadeSpeed = 0.1,
+  priority = false,
 }) => {
+  if (priority) preload(src, { as: "image", fetchPriority: "high" });
+
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
   const samplesRef = React.useRef<
     Array<{
@@ -338,6 +344,10 @@ export const PixelatedCanvas: React.FC<PixelatedCanvasProps> = ({
   return (
     <canvas
       ref={canvasRef}
+      // Fixed size from the first render, so the header does not jump while the image loads.
+      width={width}
+      height={height}
+      style={{ width, height }}
       className={className}
       aria-label="Pixelated avatar"
       role="img"

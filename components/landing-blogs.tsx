@@ -2,18 +2,15 @@ import { getBlogs } from '@/utils/mdx'
 import React from 'react'
 import SectionHeading from './section-heading';
 import MotionDiv from './motion-div';
+import { formatDate, truncateAtWord } from '@/lib/utils';
 
 async function LandingBlogs() {
-    const truncate = (str: string, length: number) =>
-  str.length > length ? str.substring(0, length) + "..." : str;
     const allBlogs = await getBlogs()
   return (
     <div className='mt-10 px-4 py-6'>
-      <SectionHeading delay={0.4} className='mb-4'>
-        I love talking about code, tech, and everything in between. Here are some of my latest talks.
-      </SectionHeading>
+      <SectionHeading className='mb-4'>Writing and videos</SectionHeading>
       <div className='flex flex-col gap-8 '>
-      {allBlogs.slice(0, 5).map((blog, idx) => (
+      {allBlogs.slice(0, 3).map((blog, idx) => (
             <MotionDiv
             key={blog.title}
               initial= {{opacity: 0, y: 10, filter:"blur(10px)"}}
@@ -31,11 +28,11 @@ async function LandingBlogs() {
                   {blog.title}
                 </h2>
                 <p className="text-secondary text-sm md:text-sm">
-                  {new Date(blog.date ?? "").toLocaleString()}
+                  {formatDate(blog.date)}
                 </p>
               </div>
               <p className="text-secondary max-w-lg pt-2 text-sm md:text-sm">
-                {truncate(blog.description ?? "", 120)}
+                {truncateAtWord(blog.description ?? "", 120)}
               </p>
             </a>
             </MotionDiv>

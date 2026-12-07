@@ -4,14 +4,15 @@ import { Metadata } from "next";
 import Heading from "@/components/heading";
 import SubHeading from "@/components/subheading";
 import Scales from "@/components/scales";
+import { pageMetadata } from "@/lib/metadata";
+import { formatDate, truncateAtWord } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "All blogs - Saifullah Khan",
-  description: "All my general wisdom and blogs",
-};
-
-const truncate = (str: string, length: number) =>
-  str.length > length ? str.substring(0, length) + "..." : str;
+export const metadata: Metadata = pageMetadata({
+  title: "Writing and videos",
+  description:
+    "Short posts and videos by Saifullah Khan on web development, backend performance and how real systems work.",
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const allBlogs = await getBlogs();
@@ -22,9 +23,7 @@ export default async function BlogPage() {
         <Scales/>
 
            
-        <Heading >
-          All blogs
-        </Heading>
+        <Heading>Writing and videos</Heading>
         <SubHeading >
           I write about web development, mobile apps, freelancing, and modern technologies to inspire and guide both clients and fellow developers.
         </SubHeading>
@@ -43,11 +42,11 @@ export default async function BlogPage() {
                   {blog.title}
                 </h2>
                 <p className="text-secondary text-sm md:text-sm">
-                  {new Date(blog.date ?? "").toLocaleString()}
+                  {formatDate(blog.date)}
                 </p>
               </div>
               <p className="text-secondary max-w-lg pt-4 text-sm md:text-sm">
-                {truncate(blog.description ?? "", 150)}
+                {truncateAtWord(blog.description ?? "", 150)}
               </p>
             </a>
           ))}

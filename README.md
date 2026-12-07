@@ -14,7 +14,7 @@ A modern, blazing-fast portfolio and personal blog for **Saifullah Khan**, a fre
 - **MDX-powered blog** using `@next/mdx` and `next-mdx-remote`
 - **Dark / light mode** via `next-themes` with full SSR support
 - **View Transitions** between pages via `next-view-transitions`
-- **Smooth motion** powered by `motion` (Framer Motion) + custom marquee
+- **Smooth motion** powered by `motion` (Framer Motion)
 - **Polished UI primitives** in `components/ui` with `class-variance-authority`, `clsx`, `tailwind-merge`
 - **Toasts** via `sonner`
 - **Icon-rich design** using `lucide-react`, `@tabler/icons-react`, `react-icons`
@@ -30,16 +30,15 @@ freelancer-portfolio-main/
 ├── app/                  # App Router routes
 │   ├── about/            # About page
 │   ├── blog/             # Blog index + dynamic [slug] route
-│   ├── contact/          # Contact page with form
+│   ├── contact/          # Contact page with email and profile links
 │   ├── projects/         # Full projects listing
 │   ├── layout.tsx        # Root layout (theme, navbar, footer, toaster)
-│   └── page.tsx          # Landing page (hero, projects, blogs, works, testimonials)
+│   └── page.tsx          # Landing page (hero, case studies, works, projects, blogs)
 ├── components/           # All React components
 │   ├── navbar/           # Header + footer
 │   ├── ui/               # Reusable UI primitives
 │   ├── projects.tsx      # Featured projects grid
 │   ├── landing-blogs.tsx # Latest posts on the home page
-│   ├── testimonials.tsx  # Client testimonials
 │   ├── timeline.tsx      # Career / works timeline
 │   └── ...
 ├── constants/            # Static data (projects, languages, tech icons)
@@ -62,8 +61,6 @@ freelancer-portfolio-main/
 ### Install
 
 ```bash
-git clone https://github.com/saif72437/freelancer-portfolio.git
-cd freelancer-portfolio-main
 npm install
 ```
 

@@ -22,7 +22,7 @@ export function ReadingColumn({ children, className }: { children: React.ReactNo
   return <article className={cn("mx-auto w-full max-w-[780px] px-4 pb-16 md:px-6", className)}>{children}</article>;
 }
 
-export function BackLink({ href = "/projects", children = "All projects" }: { href?: string; children?: React.ReactNode }) {
+export function BackLink({ href = "/case-studies", children = "All case studies" }: { href?: string; children?: React.ReactNode }) {
   return (
     <Link
       href={href}
@@ -191,7 +191,7 @@ export function QuoteBlock({ quote, attribution }: { quote: string; attribution:
       <blockquote className="text-primary text-xl font-semibold leading-snug tracking-tight md:text-2xl">
         &ldquo;{quote}&rdquo;
       </blockquote>
-      <figcaption className="text-secondary mt-4 text-sm">&mdash; {attribution}</figcaption>
+      <figcaption className="text-secondary mt-4 text-sm">{attribution}</figcaption>
     </figure>
   );
 }

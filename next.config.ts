@@ -9,10 +9,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "images.unsplash.com", // Unsplash
-      },
-      {
-        protocol: "https",
         hostname: "pro.aceternity.com", // Aceternity site itself
       },
       {
@@ -22,6 +18,14 @@ const nextConfig: NextConfig = {
     ],
   },
 
+  async redirects() {
+    // The case studies moved from /projects/<slug> to /case-studies/<slug>.
+    return ["milotrack", "refio", "kastro"].map((slug) => ({
+      source: `/projects/${slug}`,
+      destination: `/case-studies/${slug}`,
+      permanent: true,
+    }));
+  },
 };
 
 // const withMDX = createMDX({

@@ -1,6 +1,7 @@
 "use client";
 
-const UPWORK_PROFILE_URL = "https://www.upwork.com/freelancers/~011fa2be0157307988?mp_source=share";
+import { UPWORK_URL as UPWORK_PROFILE_URL } from "@/constants/site";
+
 const BRAND_BG = "#1D4354";
 const BRAND_GREEN = "#14A800";
 
@@ -102,7 +103,7 @@ export default function UpworkBadge() {
                 Top Rated Plus
               </span>
               <span className="text-neutral-500 dark:text-neutral-400">
-                — Top 3% of talent on Upwork
+                · Top 3% of talent on Upwork
               </span>
             </div>
 

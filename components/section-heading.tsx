@@ -1,55 +1,39 @@
-"use client"
-import { cn } from '@/lib/utils'
-import { motion } from 'motion/react'
-import React from 'react'
+import { cn } from "@/lib/utils";
+import React from "react";
 
-function SectionHeading({children, delay = 0, className} : {children : string, delay: number, className?: string}) {
+function SectionHeading({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: React.ReactNode;
+  /** Seconds before the fade starts. Ignored when the visitor prefers reduced motion. */
+  delay?: number;
+  className?: string;
+}) {
   return (
-    <h2 className={cn("relative mt-4 w-fit max-w-lg text-sm font-normal text-neutral-800 md:text-base dark:text-neutral-300", className)}>
-        <Background/>
-        {
-      children.split(" ").map((word, idx) => (
-        <motion.span
-        
-          initial={{
-            opacity: 0,
-            y: 5,
-            filter: "blur(2px)"
-          }}
-
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-
-          transition={{
-            delay: delay + idx * 0.1,
-            duration: 0.3,
-            ease: "easeInOut"
-          }}
-
-        key={word + idx} 
-        className="inline-block"
-          viewport={{ once: true }}
-        >
-          {word}&nbsp;
-        </motion.span>
-      ))}
+    <h2
+      className={cn(
+        "fade-up relative mt-4 w-fit max-w-lg text-sm font-normal text-neutral-800 md:text-base dark:text-neutral-300",
+        className
+      )}
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
+    >
+      <Background />
+      <span className="relative">{children}</span>
     </h2>
-  )
+  );
 }
 
-export default SectionHeading
+export default SectionHeading;
 
-const Background = () =>{
+const Background = () => {
   return (
-          <motion.div
-            initial={{opacity: 0}}
-            whileInView={{opacity: 1}}
-            transition={{duration: 0.3, ease: "easeInOut", delay:1}}
-          className='absolute inset-0 h-full w-full bg-neutral-100 dark:bg-neutral-800 scale-[1.04]'>
-            <div className="h-1 w-1 absolute animate-pulse -top-px -left-px rounded-full bg-neutral-300 dark:bg-neutral-600"></div>
-            <div className="h-1 w-1 absolute animate-pulse -top-px -right-px rounded-full bg-neutral-300 dark:bg-neutral-600"></div>
-            <div className="h-1 w-1 absolute animate-pulse -bottom-px -left-px rounded-full bg-neutral-300 dark:bg-neutral-600"></div>
-            <div className="h-1 w-1 absolute animate-pulse -bottom-px -right-px rounded-full bg-neutral-300 dark:bg-neutral-600"></div>
-          </motion.div>
-
-  )
-}
+    <span aria-hidden className="absolute inset-0 h-full w-full scale-[1.04] bg-neutral-100 dark:bg-neutral-800">
+      <span className="absolute -top-px -left-px h-1 w-1 animate-pulse rounded-full bg-neutral-300 motion-reduce:animate-none dark:bg-neutral-600" />
+      <span className="absolute -top-px -right-px h-1 w-1 animate-pulse rounded-full bg-neutral-300 motion-reduce:animate-none dark:bg-neutral-600" />
+      <span className="absolute -bottom-px -left-px h-1 w-1 animate-pulse rounded-full bg-neutral-300 motion-reduce:animate-none dark:bg-neutral-600" />
+      <span className="absolute -right-px -bottom-px h-1 w-1 animate-pulse rounded-full bg-neutral-300 motion-reduce:animate-none dark:bg-neutral-600" />
+    </span>
+  );
+};

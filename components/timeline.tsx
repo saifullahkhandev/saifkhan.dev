@@ -73,7 +73,7 @@ function Timeline() {
   return (
     <div ref={ref} className="shadow-section-inset dark:shadow-section-inset-dark my-6 border-y border-neutral-100 px-4 py-6 dark:border-neutral-800">
       <SectionHeading delay={0.2} className="my-4 ">
-            Here is timeline of my life achivements
+            How I got here
           </SectionHeading>
       {data.map((year, index) => (
         <div key={year.title} className="mb-6">
