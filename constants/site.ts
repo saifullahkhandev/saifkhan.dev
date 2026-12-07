@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import { UpworkIcon } from "@/components/upwork-icon";
 
-export const SITE_URL = "https://saifkhan-dev.vercel.app";
+export const SITE_URL = "https://www.saifkhan.dev";
 export const SITE_NAME = "Saifullah Khan";
 export const SITE_TITLE = "Saifullah Khan | AI & Full-Stack Engineer";
 export const SITE_DESCRIPTION =

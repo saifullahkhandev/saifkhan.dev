@@ -71,7 +71,7 @@ function Navbar() {
       >
         <Link href="/" aria-label="Home" className="shrink-0">
           <PixelatedCanvas
-            src="/avatar.png"
+            src="/_next/image?url=%2Favatar.png&w=128&q=75"
             width={40}
             height={40}
             priority
@@ -136,13 +136,13 @@ function Navbar() {
       <nav className="flex md:hidden z-[999] top-0 fixed h-fit inset-x-0 mx-auto items-center justify-between py-3 px-4 bg-white dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800">
         <Link href="/" aria-label="Home" className="shrink-0">
           <PixelatedCanvas
-            src="/avatar.png"
+            src="/_next/image?url=%2Favatar.png&w=128&q=75"
             width={32}
             height={32}
             priority
-            cellSize={0.5}
+            cellSize={1}
             dotScale={1.0}
-            shape="circle"
+            shape="square"
             backgroundColor=""
             dropoutStrength={0}
             distortionMode="repel"
