@@ -5,20 +5,9 @@ export type Project = {
   href: string;
   description: string;
   stack?: string[];
-  /** Marks an illustrative concept piece (fictional figures), shown with a badge on the card. */
-  sample?: boolean;
 };
 
 export const projects: Project[] = [
-  {
-    title: "MiloTrack",
-    description:
-      `A multi-tenant SaaS that turns a driver's trip into clean, audit-ready Medicaid billing.
-Built and run end to end as the sole developer.`,
-    href: "/projects/milotrack",
-    stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
-  },
-
   {
     title: "Draw By Hands",
     description:
@@ -38,39 +27,13 @@ across multiple programming languages. Track your WPM, accuracy, and improvement
     href: "https://syntax-rush.vercel.app/",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Redux", "Prisma", "PostgreSQL"],
   },
-  // {
-  //   title: "Apple Vision Pro",
-  //   description:
-  //     "A revolutionary spatial computing device that blends digital content with the physical world.",
-  //   image: "/project3.jpg",
-  //   href: "https://saif72437.github.io/apple-vision-pro-clone/",
-  //   stack: ["HTML", "CSS", "JavaScript", "Git", "GitHub"],
-  // },
   {
-    title: "Writeup — Blogging Platform",
+    title: "Writeup",
     description:
-      `A full-featured blogging platform with rich text editing, image uploads via Cloudinary,
-user authentication, and a clean reading experience. Built with a focus on performance
-and content creator  `,
+      "A Medium-style blogging platform with rich text editing, image uploads and user accounts. A practice build.",
     image: "/project2.jpg",
     href: "https://medium-clone-tau.vercel.app/",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "Jest", "Cloudinary"],
-  },
-  {
-    title: "Refio",
-    description:
-      `Sample case study: a staffing agency moves reference checks from phone calls
-to structured, async surveys and scored candidate comparisons.`,
-    href: "/projects/refio",
-    sample: true,
-  },
-  {
-    title: "Kastro",
-    description:
-      `Sample case study: an AI content engine that runs on-brand,
-multi-channel social for a SaaS with about an hour of human time a week.`,
-    href: "/projects/kastro",
-    sample: true,
   },
 
   // {

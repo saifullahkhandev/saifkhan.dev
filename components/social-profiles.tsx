@@ -1,54 +1,11 @@
 "use client";
 
-import {
-  IconBrandGithub,
-  IconBrandHackerrank,
-  IconBrandInstagram,
-  IconBrandLeetcode,
-  IconBrandLinkedin,
-  IconBrandX,
-} from "@tabler/icons-react";
 import { motion } from "motion/react";
+import { cn } from "@/lib/utils";
+import { socialLinks } from "@/constants/site";
 
-const socials = [
-
-  {
-    name: "LinkedIn",
-    handle: "saifullah-khan",
-    href: "https://www.linkedin.com/in/saifullah-khan-4aa554231/",
-    Icon: IconBrandLinkedin,
-  },
-  {
-    name: "Instagram",
-    handle: "@saif72437",
-    href: "https://www.instagram.com/saif_72437/",
-    Icon: IconBrandInstagram,
-  },
-    {
-    name: "X",
-    handle: "@Saif72437",
-    href: "https://x.com/Saif72437",
-    Icon: IconBrandX,
-  },
-  {
-    name: "GitHub",
-    handle: "saif72437",
-    href: "https://github.com/saif72437",
-    Icon: IconBrandGithub,
-  },
-  {
-    name: "LeetCode",
-    handle: "saifullahkhan72437",
-    href: "https://leetcode.com/u/saifullahkhan72437/",
-    Icon: IconBrandLeetcode,
-  },
-  {
-    name: "HackerRank",
-    handle: "saifullahkhan721",
-    href: "https://www.hackerrank.com/profile/saifullahkhan721",
-    Icon: IconBrandHackerrank,
-  },
-];
+// Email is shown in large text above these cards on the contact page, so it is left out here.
+const profiles = socialLinks.filter((s) => s.name !== "Email");
 
 export default function SocialProfiles() {
   return (
@@ -60,13 +17,18 @@ export default function SocialProfiles() {
         Coding profiles, socials, and everywhere I share what I build.
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-        {socials.map((s, idx) => (
+      {/* Two columns from sm up; an odd last card spans both so the grid never has a gap. */}
+      <div
+        className={cn(
+          "mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2",
+          profiles.length % 2 === 1 && "sm:[&>*:last-child]:col-span-2"
+        )}
+      >
+        {profiles.map((s, idx) => (
           <motion.a
             key={s.name}
             href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }}

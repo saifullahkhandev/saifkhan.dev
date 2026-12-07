@@ -30,15 +30,23 @@ export type Section = {
 
 export type CaseStudy = {
   slug: string;
-  /** "real" = a shipped product; "sample" = illustrative concept piece with fictional figures. */
-  kind: "real" | "sample";
   metaTitle: string;
   metaDescription: string;
   eyebrow: string;
   kicker?: string;
   title: string;
   lede: string;
-  /** Short note shown under the header, e.g. to flag a sample piece early. */
+  /** Text on the home page and /case-studies cards. */
+  cardText: string;
+  /** Optional pills on the card. */
+  cardTags?: string[];
+  liveUrl?: string;
+  /** Optional screenshot path in public/, 1200:630. Used on the cards, the case study page and as the
+   *  Open Graph image. Without it the card shows a styled title tile. */
+  cover?: string;
+  /** Alt text for the cover. */
+  coverAlt?: string;
+  /** Short note shown under the header. */
   notice?: string;
   meta: MetaItem[];
   /** Blocks shown directly under the header, before the first section. */
@@ -50,12 +58,18 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "milotrack",
-    kind: "real",
-    metaTitle: "MiloTrack case study - Saifullah Khan",
+    metaTitle: "MiloTrack case study",
     metaDescription:
       "A multi-tenant SaaS that turns a driver's trip into clean, audit-ready Medicaid billing. Built and run end to end as the sole developer.",
     eyebrow: "Case Study",
     title: "MiloTrack",
+    cardText:
+      "Ride logging and billing software for medical transport. Drivers log rides from their phone, coordinators review trips, and billing exports per-rider mileage. I'm the sole developer.",
+    cardTags: ["Next.js", "TypeScript", "Supabase", "Postgres RLS", "Tailwind"],
+    liveUrl: "https://getmilotrack.com",
+    cover: "/case-studies/milotrack.jpg",
+    coverAlt:
+      "MiloTrack home page with the ride review table on desktop and the trip logger on a phone",
     lede: "A multi-tenant SaaS that turns a driver's trip into clean, audit-ready Medicaid billing. Built and run end to end as the sole developer.",
     meta: [
       { label: "Role", value: "Sole Developer" },
@@ -161,233 +175,140 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "refio",
-    kind: "sample",
-    metaTitle: "Refio sample case study - Saifullah Khan",
+    metaTitle: "Refio case study",
     metaDescription:
-      "Illustrative sample case study: a small staffing agency replaces phone-call reference checks with structured, async surveys.",
-    eyebrow: "Illustrative sample · portfolio piece",
-    kicker: "Customer Story",
-    title: "How Harbor Lane Recruiting cut reference checks from 9 days to 3",
-    lede: "A small staffing agency replaced phone-call reference checks with structured, async surveys, and started comparing candidates on real data instead of gut feel.",
+      "Automated reference checks for hiring teams. Saifullah Khan works on Refio as the sole developer, from email flows to candidate reports.",
+    eyebrow: "Case Study",
+    title: "Refio",
+    lede: "Automated reference checks for hiring teams. I work on it as the sole developer, from email flows to candidate reports.",
+    cardText:
+      "Automated reference checks for hiring teams. I work on it as the sole developer, from email flows to candidate reports.",
+    liveUrl: "https://refio.so",
+    cover: "/case-studies/refio.jpg",
+    coverAlt:
+      "Refio home page with the hero, an illustrated candidate list and the chat widget",
     meta: [
-      { label: "Company", value: "Harbor Lane Recruiting" },
-      { label: "Industry", value: "Staffing & recruiting" },
-      { label: "Team size", value: "9" },
-      { label: "Using Refio", value: "Since 2026" },
-    ],
-    intro: [
-      {
-        type: "stats",
-        items: [
-          { value: "3 days", label: "Average reference turnaround, down from 9" },
-          { value: "81%", label: "Referee survey completion rate" },
-          { value: "~4 hrs", label: "Recruiter time saved each week" },
-          { value: "128", label: "References collected in first 60 days" },
-        ],
-      },
+      { label: "Role", value: "Sole Developer" },
+      { label: "Company", value: "Pvragon LLC" },
+      { label: "Domain", value: "HR tech" },
+      { label: "Live", value: "refio.so", href: "https://refio.so" },
     ],
     sections: [
       {
-        title: "The challenge",
+        title: "Overview",
         blocks: [
           {
             type: "paragraphs",
             text: [
-              "Harbor Lane placed candidates across a dozen roles a month, and every placement needed references. The process was entirely manual: recruiters chased referees by phone, asked slightly different questions each time, and wrote freeform notes.",
-              "The result was slow and inconsistent. References took over a week to close, answers couldn't be compared across candidates, and there was no clean record to hand a client.",
+              "Refio replaces reference calls with structured surveys. A hiring team submits a candidate, references answer online, and the team gets a report it can compare across candidates.",
             ],
           },
         ],
       },
       {
-        title: "The solution",
+        title: "My role",
         blocks: [
           {
             type: "paragraphs",
             text: [
-              "The team moved reference checks onto Refio. They built their own survey forms for different roles, assigned the right form to each job, and let candidates submit their referees directly.",
-            ],
-          },
-          {
-            type: "steps",
-            items: [
-              { title: "Build the form", body: "Custom questions per role, ratings and open text, reused every time." },
-              { title: "Send async", body: "Referees get a link by email and fill it in on their own time." },
-              { title: "Compare", body: "Responses roll up into scored, side-by-side candidate views." },
+              "I work on Refio as the sole developer at Pvragon, shipping features and fixes to a live product.",
             ],
           },
         ],
       },
       {
-        title: "Before & after",
+        title: "What I built",
         blocks: [
-          {
-            type: "beforeAfter",
-            before: {
-              title: "Before Refio",
-              items: [
-                "Reference checks by phone",
-                "Different questions each call",
-                "Freeform, unscored notes",
-                "9+ days to close",
-              ],
-            },
-            after: {
-              title: "With Refio",
-              items: [
-                "Structured async surveys",
-                "Consistent questions per role",
-                "Scored, comparable results",
-                "3 days to close",
-              ],
-            },
-          },
-        ],
-      },
-      {
-        blocks: [
-          {
-            type: "quote",
-            quote:
-              "We used to dread reference week. Now it runs itself in the background and we actually trust the scores we hand our clients.",
-            attribution: "Riya Malik, Head of Talent, Harbor Lane Recruiting",
-          },
-        ],
-      },
-      {
-        title: "The results",
-        blocks: [
-          {
-            type: "paragraphs",
-            text: [
-              "Within two months, reference turnaround dropped from nine days to three, referees completed 81% of surveys without a chase, and recruiters got back roughly four hours a week. For the first time, every candidate for a role was scored on the same questions, so hiring decisions rested on data, not whoever happened to pick up the phone.",
-            ],
-          },
-        ],
-      },
-    ],
-    disclaimer:
-      "Refio — structured, data-driven reference checking. This is an illustrative sample case study created as a design and portfolio piece. Harbor Lane Recruiting, Riya Malik, and all figures shown are fictional and for layout demonstration only, not a real customer or real results.",
-  },
-  {
-    slug: "kastro",
-    kind: "sample",
-    metaTitle: "Kastro sample case study - Saifullah Khan",
-    metaDescription:
-      "Illustrative sample case study: an AI content engine running on-brand, multi-channel social for a SaaS with about an hour of human time a week.",
-    eyebrow: "Customer Case Study",
-    kicker: "01 / Refio — Reference-checking SaaS",
-    title: "One operator. 812% more organic social reach in 90 days.",
-    lede: "Refio had a strong product and almost no time to market it. Kastro took over the content engine, generating, scheduling and publishing on-brand posts across LinkedIn, X and Instagram, with a human in the loop for about an hour a week.",
-    notice: "Illustrative sample: the figures below are demonstration data, not real client results.",
-    meta: [
-      { label: "Company", value: "Refio" },
-      { label: "Industry", value: "HR Tech / SaaS" },
-      { label: "Timeframe", value: "90 days" },
-      { label: "Channels", value: "LinkedIn · X · Instagram" },
-    ],
-    intro: [
-      {
-        type: "stats",
-        items: [
-          { value: "+812%", label: "Growth in organic social sessions vs. the prior 90-day period" },
-          { value: "~1 hr/wk", label: "Human time to run the entire multi-channel content program" },
-          { value: "$0.42", label: "Average cost to generate one finished post, carousel or short video" },
-        ],
-      },
-    ],
-    sections: [
-      {
-        label: "02 / The challenge",
-        title: "Great product, no bandwidth",
-        blocks: [
-          {
-            type: "paragraphs",
-            text: [
-              "Refio automates reference checks so hiring teams save hours per candidate. But marketing it fell on a founder already running the business. Social posting was sporadic: a good week, then three quiet ones. Momentum never compounded.",
-              "The brand needed consistency across three platforms, each with its own format and voice, without hiring an agency or a full-time social manager, and without the content reading like it came off a template.",
-            ],
-          },
-        ],
-      },
-      {
-        label: "03 / What Kastro did",
-        title: "A content engine that runs itself",
-        blocks: [
-          {
-            type: "paragraphs",
-            text: [
-              "Kastro learned Refio's brand once, voice, audience, colors, the product's real value, then produced and shipped content on a steady cadence, adapting each piece to the channel it was going to.",
-            ],
-          },
           {
             type: "features",
             items: [
-              { lead: "On-brand generation.", body: "Posts, carousels and short videos written in Refio's voice, humanized to avoid the usual AI tells." },
-              { lead: "Channel-native formatting.", body: "Long-form thought leadership for LinkedIn, tight hooks for X, visual carousels for Instagram." },
-              { lead: "Continuous-narration video.", body: "Talking-head and cinematic scenes stitched under one unbroken voiceover for Reels and Shorts." },
-              { lead: "Automated publishing.", body: "Direct posting with scheduling, so content ships on time without a person pasting it in." },
-              { lead: "Human-in-the-loop review.", body: "Every piece reviewable before it goes live, about an hour of oversight a week." },
+              { body: "Automated email flows with Resend, and rebuilt templates for all 8 candidate-facing emails." },
+              { body: "Redesigned PDF reference reports." },
+              { body: "Reference quality controls, including a work-email check that each workspace can turn on or off." },
+              { body: "A voucher and credit redemption system." },
+              { body: "Supabase row level security fixes." },
             ],
           },
         ],
       },
       {
-        label: "04 / The results",
-        title: "90 days",
+        title: "Stack",
         blocks: [
           {
-            type: "stats",
-            items: [
-              { value: "1.2M", label: "Impressions across all channels" },
-              { value: "+4,300", label: "New followers (combined)" },
-              { value: "140", label: "Pieces of content published" },
-              { value: "5.8%", label: "Avg. engagement rate (vs. 1.9% industry)" },
-              { value: "68", label: "Qualified signups attributed to social" },
-              { value: "87%", label: "Reduction in team time spent on content" },
-              { value: "<10 min", label: "Idea to published, per post" },
-              { value: "3", label: "Channels run in parallel, one operator" },
-            ],
-          },
-          {
-            type: "quote",
-            quote:
-              "We went from posting when we remembered to showing up every day across three platforms. The reach speaks for itself, and it costs us almost nothing in time.",
-            attribution: "Founder, Refio",
-          },
-        ],
-      },
-      {
-        label: "05 / How it works",
-        title: "From brand to published, in four steps",
-        blocks: [
-          {
-            type: "steps",
-            items: [
-              { title: "Set the brand once", body: "Voice, audience, colors, product positioning, captured in a brand profile Kastro draws from for every piece." },
-              { title: "Generate on cadence", body: "Kastro drafts channel-ready posts, carousels and videos, humanized so they don't read as machine-made." },
-              { title: "Review in one place", body: "A single queue to approve, tweak or regenerate, no email chains, no copy-paste between tools." },
-              { title: "Publish automatically", body: "Scheduled and posted straight to each platform, on time, without a human in the pipeline." },
-            ],
-          },
-        ],
-      },
-      {
-        blocks: [
-          {
-            type: "cta",
-            title: "Put your social on autopilot, without sounding like it.",
-            body: "Kastro gives one person the output of a full content team. On-brand, multi-channel, published for you.",
-            actions: [
-              { label: "Book a demo", href: "#" },
-              { label: "See Kastro in action", href: "#" },
-            ],
+            type: "tags",
+            items: ["TypeScript", "Supabase", "Postgres + RLS", "React Email", "Resend"],
           },
         ],
       },
     ],
-    disclaimer:
-      "Illustrative case study. Figures shown are representative demonstration data, not a verified client report. Kastro · a Pvragon product.",
+  },
+  {
+    slug: "kastro",
+    metaTitle: "Kastro case study",
+    metaDescription:
+      "An AI marketing agent that drafts social posts in a brand's voice and takes them through review and scheduling. Built by Saifullah Khan as the sole developer.",
+    eyebrow: "Case Study",
+    title: "Kastro",
+    lede: "An AI marketing agent that drafts social posts in a brand's voice and takes them through review and scheduling. Built as the sole developer.",
+    cardText:
+      "An AI marketing agent that drafts social posts in a brand's voice and takes them through review and scheduling. Built as the sole developer.",
+    liveUrl: "https://kastro-web.vercel.app",
+    cover: "/case-studies/kastro.jpg",
+    coverAlt:
+      "Kastro home page with a scheduled post preview, an engagement chart and connected social accounts",
+    meta: [
+      { label: "Role", value: "Sole Developer" },
+      { label: "Company", value: "Pvragon LLC" },
+      { label: "Domain", value: "AI marketing" },
+      { label: "Live", value: "kastro-web.vercel.app", href: "https://kastro-web.vercel.app" },
+    ],
+    sections: [
+      {
+        title: "Overview",
+        blocks: [
+          {
+            type: "paragraphs",
+            text: [
+              "Kastro learns a brand's voice and audience, drafts posts for each platform, and puts them in a queue where a person can edit, approve or reject them before they are scheduled.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "My role",
+        blocks: [
+          {
+            type: "paragraphs",
+            text: ["Sole developer, from the data model to the AI pipeline and the interface."],
+          },
+        ],
+      },
+      {
+        title: "What I built",
+        blocks: [
+          {
+            type: "features",
+            items: [
+              { body: "Content generation for X, LinkedIn, Facebook and Instagram, using Claude." },
+              { body: "A review queue to edit, approve or reject drafts." },
+              { body: "A rewriting step that makes drafts sound less machine-written." },
+              { body: "A short-form video pipeline." },
+              { body: "A ClickUp social calendar integration." },
+              { body: "OAuth connections for social accounts." },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Stack",
+        blocks: [
+          {
+            type: "tags",
+            items: ["Next.js", "TypeScript", "Supabase", "Turborepo", "Claude API", "Tailwind CSS", "Vercel"],
+          },
+        ],
+      },
+    ],
   },
 ];
 

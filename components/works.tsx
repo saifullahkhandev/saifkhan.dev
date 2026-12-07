@@ -2,102 +2,107 @@ import React from "react";
 
 import SectionHeading from "./section-heading";
 import MotionDiv from "./motion-div";
-import { Link } from "next-view-transitions";
-import LanguageContainer from "./language-container";
-import { languages } from "@/constants/language";
 
-const workedExperience = [
+type Role = {
+  /** Omit when the entry heading already is the role. */
+  title?: string;
+  duration: string;
+  description: string;
+};
+
+type Work = {
+  /** Entry heading: a company name, or a role when there is no company. */
+  heading: string;
+  /** Optional logo. Entries without one show no image and no gap. */
+  image?: string;
+  roles: Role[];
+};
+
+// The Fiverr and Freelancer years live on the About timeline only.
+const workedExperience: Work[] = [
   {
-    company: "Turing",
-    role: "Full Stack Developer AI Engineer",
-    duration: "Oct 2023 - Present",
+    heading: "Pvragon LLC",
+    roles: [
+      {
+        title: "Sole Developer",
+        duration: "Jan 2026 - Present",
+        description:
+          "Build and run SaaS products end to end: MiloTrack for medical transport billing, Refio for reference checks, and Kastro for AI marketing.",
+      },
+    ],
+  },
+  {
+    heading: "Turing",
     image: "/turing.avif",
-    description:
-      "Built scalable full-stack applications and AI-powered solutions for global clients. Optimized databases, improved performance, and ensured top-notch security while delivering user-friendly experiences.",
-    techStack: [languages.react, languages.typescript, languages.redux],
+    roles: [
+      {
+        title: "Full-Stack and AI Engineer",
+        duration: "Oct 2023 - Present",
+        description:
+          "Built scalable full-stack applications and AI-powered solutions for global clients. Optimized databases, improved performance, and ensured top-notch security while delivering user-friendly experiences.",
+      },
+      {
+        title: "Full Stack, Devops & Mobile Engineer",
+        duration: "Mar 2023 - Sep 2023",
+        description:
+          "Delivered end-to-end web solutions by integrating REST APIs, building interactive frontends, and architecting secure backends tailored to client needs.",
+      },
+    ],
   },
   {
-    company: "Turing",
-    role: "Full Stack, Devops & Mobile Engineer",
-    duration: "Mar 2023 - Sep 2023",
-    image: "/turing.avif",
-    description:
-      "Delivered end-to-end web solutions by integrating REST APIs, building interactive frontends, and architecting secure backends tailored to client needs.",
-    techStack: [languages.react, languages.typescript, languages.redux],
+    heading: "Upwork",
+    image: "/upwork.webp",
+    roles: [
+      {
+        title: "Full-Stack Developer",
+        duration: "May 2025 - Present",
+        description:
+          "Freelance full-stack work for international clients. Top Rated Plus with a 100% job success score.",
+      },
+    ],
   },
   {
-    company: "Upwork",
-    role: "Mobile & Full Stack Developer",
-    duration: "Jan 2018 - Sep 2020",
-    image: "upwork.webp",
-    description:
-      "Developed responsive web apps and cross-platform mobile apps for international clients. Transformed wireframes into polished products that boosted user engagement and business growth.",
-    techStack: [languages.react, languages.typescript, languages.redux],
-  },
-  {
-    company: "Freelancer",
-    role: "Cross-Platform Mobile & Full Stack Developer",
-    duration: "Jan 2018 - Sep 2020",
-    image: "/freelancers.png",
-    description:
-      "Delivered custom web and mobile applications for startups and entrepreneurs. Focused on performance, clean UI, and seamless user experiences while providing full-cycle development support.",
-    techStack: [languages.react, languages.typescript, languages.redux],
-  },
-  {
-    company: "Fiverr",
-    role: "Graphic Designer & Video Editor",
-    duration: "Mar 2016 - Nov 2018",
-    image: "/fiverr.png",
-    description:
-      "Designed eye-catching graphics, brand visuals, and promotional videos that helped clients grow their online presence and engage audiences effectively.",
-    techStack: [languages.react, languages.typescript, languages.redux],
+    heading: "Online Coding Teacher",
+    roles: [
+      {
+        duration: "Feb 2022 - Present",
+        description: "Teach full-stack, mobile and AI development online.",
+      },
+    ],
   },
 ];
 
-
 function Works() {
-   
-
   return (
     <div className="my-4 p-4 shadow-section-inset">
-      <SectionHeading delay={0.8}>Worked at reputed firms </SectionHeading>
+      <SectionHeading>Experience</SectionHeading>
       {workedExperience.map((work, idx) => (
         <MotionDiv
-          key={work.description}
+          key={work.heading}
           initial={{ opacity: 0, y: 10, filter: "blur(10px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.3, delay: idx * 0.1, ease: "easeInOut" }}
         >
-          <div className="pb-2 block hover:opacity-80 transition mt-10">
-            <div className="flex items-center justify-between transition-all ease-in-out transition-100">
-              <h2 className="font-medium text-neutral-900 dark:text-neutral-100">
-                {work.company}
-              </h2>
-              <img src={work.image} alt="" className="w-[100px] hidden rounded-md md:block " />
+          <div className="pb-2 block mt-10">
+            <div className="flex items-center justify-between">
+              <h3 className="font-medium text-neutral-900 dark:text-neutral-100">{work.heading}</h3>
+              {work.image && (
+                <img src={work.image} alt="" className="w-[100px] hidden rounded-md md:block" />
+              )}
             </div>
-            <div className="flex flex-col gap-2 py-2 sm:flex-row sm:items-center">
-              <p className="text-sm text-neutral-800 dark:text-neutral-200">
-                {work.role}
-              </p>
-              <p className="text-sm text-neutral-500 dark:text-neutral-400">
-                {work.duration}
-              </p>
+            <div className="mt-2 space-y-4">
+              {work.roles.map((role) => (
+                <div key={role.duration}>
+                  <div className="flex flex-col gap-1 py-1 sm:flex-row sm:items-center sm:gap-2">
+                    {role.title && (
+                      <p className="text-sm text-neutral-800 dark:text-neutral-200">{role.title}</p>
+                    )}
+                    <p className="text-sm text-neutral-500 dark:text-neutral-400">{role.duration}</p>
+                  </div>
+                  <p className="text-sm text-neutral-500">{role.description}</p>
+                </div>
+              ))}
             </div>
-            <p className="text-sm text-neutral-500">
-              {work.description}
-            </p>
-            {/* <div className="mt-4 flex flex-wrap gap-2">
-              {work.techStack.map((techKey) => {
-                const tech = techKey;
-                return (
-                  <LanguageContainer
-                    key={tech.name}
-                    svg={<img src={tech.svg} className="w-5 h-5"/>}
-                    title={tech.name}
-                  />
-                );
-              })}
-            </div> */}
           </div>
         </MotionDiv>
       ))}

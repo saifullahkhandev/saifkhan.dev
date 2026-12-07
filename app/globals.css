@@ -48,3 +48,22 @@
 html, body {
   font-family: 'Inter', sans-serif;
 }
+
+/* Headings are visible by default. The fade only plays for people who have not
+   asked for reduced motion, and it never starts from fully transparent. */
+@keyframes fade-up {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.4s ease-out both;
+  }
+}

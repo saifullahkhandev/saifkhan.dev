@@ -16,9 +16,10 @@ import { useTheme } from "next-themes";
 function Navbar() {
   const navItems = [
     { title: "About", href: "/about" },
+    { title: "Case Studies", href: "/case-studies" },
     { title: "Projects", href: "/projects" },
     { title: "Contact", href: "/contact" },
-    { title: "Blogs", href: "/blog" },
+    { title: "Videos", href: "/videos" },
   ];
 
   const [hovered, setHovered] = useState<number | null>(null);
@@ -66,13 +67,14 @@ function Navbar() {
           paddingInline,
           borderRadius,
         }}
-        className="hidden md:flex z-[999] top-0 fixed h-fit inset-x-0 mx-auto items-center justify-between py-2 bg-white/50 dark:bg-neutral-900/50 max-w-4xl backdrop-blur-sm"
+        className="hidden md:flex z-[999] top-0 fixed h-fit min-w-fit inset-x-0 mx-auto items-center justify-between gap-4 py-2 bg-white/50 dark:bg-neutral-900/50 max-w-4xl backdrop-blur-sm"
       >
-        <Link href="/">
+        <Link href="/" aria-label="Home" className="shrink-0">
           <PixelatedCanvas
             src="/avatar.png"
             width={40}
             height={40}
+            priority
             cellSize={1}
             dotScale={1.0}
             shape="square"
@@ -112,7 +114,7 @@ function Navbar() {
           </button> */}
           {navItems.map((item, idx) => (
             <Link
-              className="text-sm relative px-2 py-1"
+              className="text-sm relative whitespace-nowrap px-2 py-1"
               key={idx}
               href={item.href}
               onMouseEnter={() => setHovered(idx)}
@@ -132,11 +134,12 @@ function Navbar() {
 
       {/* Mobile Navbar */}
       <nav className="flex md:hidden z-[999] top-0 fixed h-fit inset-x-0 mx-auto items-center justify-between py-3 px-4 bg-white dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800">
-        <Link href="/">
+        <Link href="/" aria-label="Home" className="shrink-0">
           <PixelatedCanvas
             src="/avatar.png"
             width={32}
             height={32}
+            priority
             cellSize={0.5}
             dotScale={1.0}
             shape="circle"
@@ -176,6 +179,8 @@ function Navbar() {
           </button> */}
           <button
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             className="flex h-10 w-10 items-center justify-center rounded-md text-neutral-700 dark:text-neutral-200"
           >
           <AnimatePresence mode="wait" initial={false}>

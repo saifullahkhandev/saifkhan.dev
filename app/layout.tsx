@@ -6,6 +6,7 @@ import { ViewTransitions } from "next-view-transitions";
 import { Footer } from "@/components/navbar/footer";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/constants/site";
 
 // const inter = Inter({
 //   subsets: ["latin"],
@@ -13,8 +14,25 @@ import { ThemeProvider } from "@/components/theme-provider";
 //   weight: ["400", "500", "600", "700", "800", "900"],
 // });
 export const metadata: Metadata = {
- title: "Saifullah Khan | Full-Stack & Mobile App Developer Portfolio",
-description: "Freelance Full-Stack & Mobile App Developer specializing in React, Node.js, and Flutter. I build modern, scalable, and user-friendly web & mobile applications for businesses worldwide.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: SITE_NAME,
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 
   icons: {
     icon: "/icons/favicon.ico",
